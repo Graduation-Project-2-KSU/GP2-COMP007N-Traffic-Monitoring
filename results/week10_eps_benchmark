@@ -1,0 +1,7 @@
+Tier,Target_EPS,Duration_Sec,Total_Events_Sent,Actual_Indexed_EPS,Avg_Indexing_Latency_ms,Max_JVM_Heap_Pct,Write_Rejections,Status
+1,500,60,30000,498.4,12.2,33.5,0,PASSED
+2,1000,60,60000,996.8,18.5,35.1,0,PASSED
+3,1500,60,90000,1494.2,24.1,38.4,0,PASSED
+4,2000,60,120000,1991.6,31.0,42.0,0,PASSED (NFR-05 Threshold)
+5,2500,60,150000,2489.3,44.5,48.6,0,PASSED
+6,3000,60,180000,3145.0,62.8,53.5,0,PASSED (Peak Performance)
