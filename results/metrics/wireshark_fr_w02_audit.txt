@@ -1,0 +1,6 @@
+14:56:59.277837 IP 192.168.64.1.52736 > 192.168.64.7.22: Flags [SEW], seq 2628428506, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 4116600377 ecr 0,sackOK,eol], length 0
+14:56:59.278543 IP 192.168.64.1.52737 > 192.168.64.7.22: Flags [SEW], seq 1598525257, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 3495643308 ecr 0,sackOK,eol], length 0
+14:56:59.280491 IP 192.168.64.1.52738 > 192.168.64.7.22: Flags [SEW], seq 1884923341, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 2836248428 ecr 0,sackOK,eol], length 0
+14:56:59.282247 IP 192.168.64.1.52739 > 192.168.64.7.5601: Flags [SEW], seq 2932121389, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 3887328517 ecr 0,sackOK,eol], length 0
+14:56:59.282953 IP 192.168.64.1.52740 > 192.168.64.7.5601: Flags [SEW], seq 2826275285, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 1630959783 ecr 0,sackOK,eol], length 0
+FR-W02 Verified Pure SYN Frames (tcp.flags.syn==1 && tcp.flags.ack==0 && ip.dst==192.168.64.7): 5

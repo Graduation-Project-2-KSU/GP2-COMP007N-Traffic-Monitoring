@@ -1,0 +1,6 @@
+Date: 11/24/2026 -- 14:24:17 (uptime: 0d, 00h 08m 41s)
+capture.kernel_packets                                       | Total                     | 867
+Date: 11/24/2026 -- 14:24:25 (uptime: 0d, 00h 08m 49s)
+capture.kernel_packets                                       | Total                     | 925
+Date: 11/24/2026 -- 14:24:27 (uptime: 0d, 00h 08m 51s)
+capture.kernel_packets                                       | Total                     | 1158
