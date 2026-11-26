@@ -5,7 +5,7 @@
 **Author:** Ahmed AlAqeel (443910199), Performance Evaluator
 **Test host:** Ubuntu monitoring server, 192.168.64.7
 **Document date:** 24 November 2026
-**Status:** NFR-02 and NFR-01 (ingestion latency) are **Repository-Verified**. FR-S06 is **Met — API polling proxy, method disclosed**. NFR-09 is **not met** under waiver D1 (5 vCPU, 15 GiB). Disk capacity is not evidenced. NFR-05 has no raw benchmark output in the repository. Alert-to-display latency on the Kibana dashboard is **Phase 3 pending**. Group Leader approval recorded; author signature open.
+**Status:** NFR-02 and NFR-01 (ingestion latency) are **Repository-Verified**. FR-S06 is **Met — API polling proxy, method disclosed**. NFR-09 is **not met** under waiver D1 (5 vCPU, 15 GiB). Disk capacity: 39 GB root filesystem observed in the audit screenshot (Proposed Deviation D1). NFR-05 is a **measured bulk upper bound** (5,040.95 EPS; raw output `results/metrics/nfr05_throughput_benchmark.txt`); attack-phase NFR-05 is pending Phase 3. Alert-to-display latency on the Kibana dashboard is **Phase 3 pending**. Group Leader approval recorded; author signature open.
 
 ---
 
@@ -13,9 +13,9 @@
 
 | Requirement | Threshold | Result | Raw evidence | Status |
 |---|---|---|---|---|
-| NFR-09 Compute | ≥ 8 vCPU, ≥ 16 GB RAM | 5 vCPU; 15 GiB total | `hardware_profile.txt` | Not met; waiver D1 pending supervisor sign-off. Disk not evidenced |
+| NFR-09 Compute | ≥ 8 vCPU, ≥ 16 GB RAM | 5 vCPU; 15 GiB total | `hardware_profile.txt` | Not met; 39 GB root filesystem observed (below 200 GB requirement; Proposed Deviation D1) |
 | NFR-02 Packet loss | < 1% | 0 kernel drops ÷ 10,999 kernel packets = 0% | `stats_kernel_drops_session2.txt`; `suricata.yaml` line 479 | **Repository-Verified** (scope in §3) |
-| NFR-05 Throughput | > 2,000 EPS | 3,715 EPS (20,000 events, 5.38 s), reported | None in repository | Reported; not verified |
+| NFR-05 Throughput | > 2,000 EPS | 5,040.95 EPS (50,000 events in 9.919 s; 0 write rejections; +152.05% margin) | `nfr05_throughput_benchmark.txt` | **Measured, bulk upper bound.** Attack-phase NFR-05 pending Phase 3 |
 | NFR-01 Alert latency | < 5 s | Ingestion latency 1.064 s – 1.598 s over 5 live alerts (`ingest_timestamp − suricata.timestamp`) | `nfr01_alert_latency_es.json`; `configs/elk/filebeat.yml` | **Repository-Verified for ingestion latency.** Alert-to-display latency: Phase 3 pending |
 | FR-S06 Kibana refresh | Mean ≤ 5 s; max ≤ 30 s | Mean 4.945 s; max 5.281 s, over 10 cycles | `fr_s06_kibana_refresh_audit.json`; `kibana_latest_alert.png` (setting) | **Met — API polling proxy** (§6) |
 
@@ -29,7 +29,7 @@
 | RAM total | 15Gi | 16 GB | Not met (waiver D1) |
 | RAM used | 4.5Gi (6.3Gi free, 5.2Gi buff/cache, 11Gi available) | — | Recorded |
 | Swap | 4.0Gi, 0 used | — | Recorded |
-| Disk | Not in raw file | 200 GB | **Not evidenced** |
+| Disk | 39 GB root filesystem (from the audit screenshot `task_hardware_resource_audit_nfr09.png`; not in `hardware_profile.txt`) | 200 GB | Observed; below requirement (D1) |
 
 **Correction.** The earlier summary gave 3.8 GiB used. The raw output shows 4.5Gi used.
 
@@ -57,23 +57,24 @@
 
 ## 4. NFR-05 Ingestion Throughput
 
-**Method.** Multi-threaded bulk ingestion of 20,000 events on the testbed.
+**Method.** Four worker threads, 20 bulk batches in total (20 × 2,500 = 50,000 events; 2,500 documents per batch), against Elasticsearch 8.19.26 on the monitoring host. Index tuning: 4 shards, 0 replicas, `refresh_interval=30s`, `translog.durability=async`.
 
 | Metric | Reported value |
 |---|---|
-| Events indexed | 20,000 |
-| Elapsed time | 5.38 s |
-| Throughput | 3,715 EPS |
-| Margin over 2,000 EPS | +85.75% (3,715 ÷ 2,000 = 1.8575) |
-| Cleanup | Temporary `suricata-stress-test` index purged (reported) |
+| Events indexed | 50,000 |
+| Elapsed time | 9.919 s |
+| Bulk errors / write rejections | 0 / 0 |
+| Throughput | 5,040.95 EPS |
+| Margin over 2,000 EPS | +152.05% |
+| Earlier figure | A previously reported figure with no raw output is withdrawn |
 
-**Status.** The raw benchmark command and its output are not in the repository. NFR-05 remains **reported, not verified** until they are committed.
+**Status.** **Measured, bulk upper bound (5,040.95 EPS). Attack-phase NFR-05 pending Phase 3.** The raw output is `results/metrics/nfr05_throughput_benchmark.txt` (timestamp 2026-11-26T23:26:00 UTC; PASSED against the 2,000 EPS threshold). The file's 5,040.95 EPS is computed from the unrounded elapsed time, about 9.9188 s, which prints as 9.919 s. Dividing 50,000 by the printed 9.919 s gives 5,040.8.
 
 **Index count.** `elasticsearch_doc_count.json` records 2,757 in `suricata-2026.11.24` at `2026-11-24T13:53:16Z`.
 
 **Method limitation.** NFR-05 is defined as the indexing rate read in Kibana Stack Monitoring during peak attack phases, without index lag. A bulk test shows an upper bound, not sustained throughput under attack.
 
-**Legacy benchmark.** `results/week10_eps_benchmark` is a six-tier run from a different environment (`ens33`, 8 cores, 630,000 injected events). It is superseded and kept for the audit trail. Two statements in it are incorrect: the 2,000 EPS threshold was not crossed at Tier 4 (1,991.6 EPS), and the reported 53.5% peak JVM heap does not match the Kibana JVM Heap chart (about 2.8 GB of 4.0 GB).
+**Legacy benchmark.** `results/week10_eps_benchmark` is a six-tier run from a different environment (`ens33`, 8 cores, 630,000 injected events). It is superseded and kept for the audit trail. Its Tier 4 row (target 2,000) records 1,991.6 EPS, below the threshold, although the file labels it PASSED. Tiers 5 and 6 record 2,489.3 and 3,145.0 EPS. Because the environment differs, it is not cited as NFR-05 evidence. Its peak-heap column is not checked against any chart and is not used.
 
 ## 5. NFR-01 Alert Latency
 

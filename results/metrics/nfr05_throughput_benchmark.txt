@@ -1,0 +1,10 @@
+=== NFR-05 ELASTICSEARCH INDEXING THROUGHPUT BENCHMARK ===
+Timestamp (UTC): 2026-11-26T23:26:00.993678+00:00
+Target Host: 192.168.64.7 (Elasticsearch 8.19.26)
+Index Tuning: 4 shards, 0 replicas, refresh_interval=30s, translog.durability=async, explicit keyword/ip mappings
+Concurrency: 4 worker threads x 20 bulk batches (2,500 docs/batch)
+Total Events Indexed: 50,000
+Bulk Errors / Write Rejections: 0
+Elapsed Time: 9.919 seconds
+Sustained Throughput: 5,040.95 EPS
+NFR-05 Threshold (> 2,000 EPS): PASSED (+152.05% margin)
