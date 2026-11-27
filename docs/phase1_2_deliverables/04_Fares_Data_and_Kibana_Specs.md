@@ -38,7 +38,7 @@ Repository: `GP2-COMP007N-Traffic-Monitoring`, branch `main`. Top level: `.git`,
 3. Three pcaps are present for the 22/5601 check (`_syn`, `_verified`, and the 13-port sweep). Keep `nmap_port22_5601_syn.pcap` as the canonical FR-W02 capture, and label the others.
 4. The message named `kibana_latest_alerts.png`; the file in the repository is `kibana_latest_alert.png`. Rename one of them so the deliverables and the file agree.
 5. Move capture files out of `scripts/analysis/` into a dedicated `captures/` folder.
-6. Relocate `results/week10_eps_benchmark` so its superseded status is visible.
+6. **Resolved / Retained** at `results/week10_eps_benchmark` (superseded historical record).
 7. Keep one canonical copy of the Elasticsearch mapping (`configs/elk/` or `results/metrics/`).
 8. Name one canonical baseline. `baseline_traffic.pcap` (9,525 frames, earlier environment) and `my_baseline_clean.pcap` (65 packets, current validation baseline) must both be labelled.
 

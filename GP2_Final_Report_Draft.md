@@ -80,7 +80,7 @@ The Group Leader approved the following deviations. Each awaits supervisor sign-
 
 | ID | Requirement | Deviation |
 |---|---|---|
-| D1 | NFR-09 (8 vCPU, 16 GB RAM) | Accept 5 vCPU and 15 GiB RAM as the authorised virtualised profile |
+| D1 | NFR-09 (8 vCPU, 16 GB RAM, 200 GB disk) | Accept 5 vCPU, 15 GiB RAM, and a 39 GB virtual disk (shortfall against the 200 GB requirement) as the authorised virtualised profile. Status: **Proposed (pending supervisor sign-off)** |
 | D2 | WBS specifies Suricata 7.x | Accept Suricata 8.0.8 |
 | D3 | FR-C01 (30-minute benign baseline) | Accept a 65-packet capture as an accelerated single-node validation baseline |
 
